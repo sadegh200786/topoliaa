@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>فروشگاه تپلیا </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================
+       CSS کامل برای سایت فروشگاهی
+       راست‌چین (RTL) فارسی
+       ========================== */
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --muted:#7b8794;
+      --accent:#ff6b6b; /* رنگ برند */
+      --accent-2:#4f46e5;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 6px 18px rgba(19,24,38,0.08);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(180deg,var(--bg),#eef2f7 60%);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* کانتینر کلی */
+    .app{
+      max-width:1200px;
+      margin:28px auto;
+      padding:20px;
+    }
+
+    /* هدر */
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:var(--accent-2);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--shadow)
+    }
+    .site-title{font-weight:700;font-size:18px}
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-btn{background:transparent;border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .nav-btn:hover{background:rgba(0,0,0,0.04)}
+
+    /* ساید (جستجو و سبد) */
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{
+      display:flex;align-items:center;background:var(--card);padding:8px;border-radius:12px;box-shadow:var(--shadow);gap:8px;width:360px
+    }
+    .search input{border:0;outline:none;background:transparent;flex:1;padding:6px;font-size:14px}
+
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;top:-6px;left:-6px;background:var(--accent);color:white;border-radius:999px;padding:4px 8px;font-size:12px}
+
+    /* محتوای اصلی */
+    .layout{display:grid;grid-template-columns:1fr 320px;gap:22px}
+
+    /* لیست محصولات */
+    .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .product-title{font-weight:700}
+    .price-row{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800;color:var(--accent-2)}
+    .add-btn{background:var(--accent);color:white;border:0;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700}
+
+    /* سایدبار */
+    .sidebar{position:sticky;top:20px}
+    .panel{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef2f7}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .cart-summary{display:flex;justify-content:space-between;align-items:center;padding-top:8px;font-weight:700}
+    .checkout-btn{width:100%;padding:10px;border-radius:10px;border:0;background:var(--accent-2);color:white;font-weight:800;cursor:pointer}
+
+    /* صفحه ورود / ثبت‌نام */
+    .auth-screen{max-width:420px;margin:40px auto;background:var(--card);padding:20px;border-radius:14px;box-shadow:var(--shadow)}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text],input[type=password],input[type=email]{padding:10px;border-radius:10px;border:1px solid #e6eef7;outline:none}
+    .primary{background:var(--accent);color:white;padding:10px;border-radius:10px;border:0;width:100%;font-weight:800;cursor:pointer}
+
+    /* مودال جزئیات محصول */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,10,17,0.4);padding:20px}
+    .modal-card{width:100%;max-width:880px;background:var(--card);border-radius:12px;padding:18px;display:flex;gap:18px}
+    .modal-card img{width:48%;height:420px;object-fit:cover;border-radius:10px}
+    .modal-body{flex:1;display:flex;flex-direction:column;gap:10px}
+
+    /* فوتر */
+    footer{text-align:center;padding:18px;margin-top:26px;color:var(--muted)}
+
+    /* حالت‌های ریسپانسیو */
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr}
+      .sidebar{order:2}
+      .search{width:100%}
+      .modal-card{flex-direction:column}
+      .modal-card img{width:100%;height:280px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- هدر و ناوبری -->
+    <header>
+      <div class="brand">
+        <div class="logo">ف</div>
+        <div>
+          <div class="site-title">فروشگاه تپلیا</div>
+          <div style="font-size:12px;color:var(--muted)">لباس های با کیفیت، ارسال سرتاسر ایران</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M11 19a8 8 0 1 1 5.293-14.293A8 8 0 0 1 11 19zM21 21l-4.35-4.35" stroke="#7b8794" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input id="searchInput" placeholder="جستجو محصول یا برند...">
+        </div>
+
+        <nav>
+          <button class="nav-btn" onclick="go('home')">خانه</button>
+          <button class="nav-btn" onclick="go('profile')">پروفایل</button>
+          <button class="nav-btn" id="loginBtn" onclick="go('login')">ورود / ثبت‌نام</button>
+          <div class="cart-btn">
+            <button class="nav-btn" onclick="toggleCart()">سبد خرید</button>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- محتوای پویا -->
+    <main class="layout">
+      <section id="view">
+        <!-- محتوای صفحه‌ها توسط جاوااسکریپت قرار می‌گیرد -->
+      </section>
+
+      <!-- سایدبار: سبد خرید -->
+      <aside class="sidebar">
+        <div class="panel" id="cartPanel">
+          <h4>سبد خرید</h4>
+          <div id="cartItems" style="min-height:120px;margin-top:8px">
+            <div style="color:var(--muted);padding:14px 0">کالایی در سبد نیست.</div>
+          </div>
+          <div class="cart-summary" style="margin-top:12px">
+            <div>جمع</div>
+            <div id="cartTotal">۰ تومان</div>
+          </div>
+          <button class="checkout-btn" onclick="go('checkout')">ادامه خرید</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © 2025 فروشگاه تپلیا — طراحی و توسعه توسط مهندس محمدصادق سلیمانی 
+    </footer>
+  </div>
+
+  <!-- مودال -->
+  <div id="modalRoot" style="display:none"></div>
+
+  <script>
+    /* ==========================
+       داده‌های نمونه و منطق ساده با جاوااسکریپت
+       - لاگین فرضی با localStorage
+       - مدیریت سبد خرید در localStorage
+       - مسیریابی ساده (hash) و رندر صفحات
+       ========================== */
+
+    // داده‌های نمونه کالاها
+    const PRODUCTS = [
+      {id:1,title:' تیشرت بزرگ سایز نایکی',price:6490000,desc:'تیشرت نخی با بهترین جنس خنک و راحت مخصوص تابستون',img:'https://picsum.photos/200'},
+      {id:2,title:' کاپشن مدل نایکی',price:890000,desc:' کاپشن بسیار گرم و با جنس بسیار فوق العاده',img:'https://picsum.photos/seed/p2/800/600'},
+      {id:3,title:'کفش اسپرت راحت',price:420000,desc:'کفش مناسب دویدن و پیاده‌روی، زیره سبک',img:'https://picsum.photos/seed/p3/800/600'},
+      {id:4,title:'شلوار جین سایز بزرگ',price:1250000,desc:'شلوار با پارچه بسیار درجه یک ',img:'https://picsum.photos/seed/p4/800/600'},
+      {id:5,title:'کیف دستی چرم',price:540000,desc:'کیف اداری چرمی، طراحی مینیمال',img:'https://picsum.photos/seed/p5/800/600'},
+      {id:6,title:'کمربند چرمی',price:980000,desc:'ضدآب، چرم درجه یک   ',img:'https://picsum.photos/seed/p6/800/600'}
+    ];
+
+    // ذخیره و بارگذاری سبد خرید
+    function loadCart(){
+      try{ return JSON.parse(localStorage.getItem('cart') || '[]') }catch(e){return []}
+    }
+    function saveCart(cart){ localStorage.setItem('cart', JSON.stringify(cart)); updateCartUI() }
+
+    // مدیریت کاربر (ورود فرضی)
+    function getUser(){
+      try{return JSON.parse(localStorage.getItem('user') || 'null')}
+      catch(e){return null}
+    }
+    function setUser(u){ localStorage.setItem('user', JSON.stringify(u)); updateAuthUI() }
+    function logout(){ localStorage.removeItem('user'); updateAuthUI(); go('home') }
+
+    // افزودن به سبد
+    function addToCart(productId, qty=1){
+      const cart = loadCart();
+      const found = cart.find(i=>i.id===productId);
+      if(found) found.qty += qty; else cart.push({id:productId,qty});
+      saveCart(cart);
+      toast('به سبد اضافه شد');
+    }
+
+    // حذف از سبد
+    function removeFromCart(productId){
+      let cart = loadCart(); cart = cart.filter(i=>i.id!==productId); saveCart(cart);
+    }
+
+    // محاسبه مجموع
+    function cartTotal(){
+      const cart = loadCart();
+      let sum = 0; cart.forEach(i=>{const p=PRODUCTS.find(x=>x.id===i.id); if(p) sum += p.price * i.qty});
+      return sum;
+    }
+
+    // نمایش مبلغ به فارسی
+    function toIRR(n){
+      if(typeof n !== 'number') return '۰';
+      return n.toLocaleString('fa-IR') + ' تومان';
+    }
+
+    // رندر سبد در سایدبار
+    function updateCartUI(){
+      const cart = loadCart();
+      const el = document.getElementById('cartItems');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+      countEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+      if(!cart.length){ el.innerHTML = '<div style="color:var(--muted);padding:14px 0">کالایی در سبد نیست.</div>'; totalEl.textContent = '۰ تومان'; return }
+      el.innerHTML = '';
+      cart.forEach(item=>{
+        const p = PRODUCTS.find(x=>x.id===item.id);
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `\n          <img src="${p.img}" alt="">\n          <div style=\"flex:1\">\n            <div style=\"font-weight:700\">${p.title}</div>\n            <div style=\"font-size:13px;color:var(--muted)\">تعداد: ${item.qty}</div>\n          </div>\n          <div style=\"text-align:left\">\n            <div style=\"font-weight:800\">${toIRR(p.price * item.qty)}</div>\n            <div style=\"margin-top:8px\">\n              <button onclick=\"changeQty(${p.id}, -1)\" style=\"padding:6px 8px;border-radius:8px;border:0;background:#eee;margin-left:6px;cursor:pointer\">-</button>
+              <button onclick=\"changeQty(${p.id}, 1)\" style=\"padding:6px 8px;border-radius:8px;border:0;background:#eee;cursor:pointer\">+</button>
+              <button onclick=\"removeFromCart(${p.id})\" style=\"padding:6px 8px;border-radius:8px;border:0;background:#fff;color:#ff4d4d;cursor:pointer;margin-top:6px\">حذف</button>
+            </div>
+          </div>\n        `;
+        el.appendChild(div);
+      })
+      totalEl.textContent = toIRR(cartTotal());
+    }
+
+    function changeQty(productId, delta){
+      const cart = loadCart();
+      const it = cart.find(i=>i.id===productId);
+      if(!it) return;
+      it.qty += delta; if(it.qty<1) it.qty=1; saveCart(cart);
+    }
+
+    // پیام کوتاه (توست)
+    function toast(text){
+      const t = document.createElement('div');
+      t.style.position='fixed';t.style.left='50%';t.style.transform='translateX(-50%)';t.style.bottom='28px';t.style.background='rgba(15,23,36,0.9)';t.style.color='white';t.style.padding='10px 16px';t.style.borderRadius='12px';t.style.zIndex=9999; t.style.fontWeight=700; t.textContent=text; document.body.appendChild(t);
+      setTimeout(()=>{t.style.opacity='0';t.style.transition='all .4s';setTimeout(()=>t.remove(),400)},1800)
+    }
+
+    // نمایش صفحات
+    function go(page, opts){
+      window.location.hash = page + (opts && opts.id ? ('/'+opts.id) : '');
+      render();
+    }
+
+    function render(){
+      const hash = location.hash.replace('#','') || 'home';
+      const [page, id] = hash.split('/');
+      const view = document.getElementById('view');
+      updateAuthUI();
+
+      if(page === 'home'){
+        document.getElementById('loginBtn').style.display = getUser()? 'none' : 'inline-block';
+        view.innerHTML = renderHome();
+        attachHomeHandlers();
+      } else if(page === 'product' && id){
+        renderProductDetail(parseInt(id));
+      } else if(page === 'login'){
+        view.innerHTML = renderLogin();
+      } else if(page === 'profile'){
+        view.innerHTML = renderProfile();
+      } else if(page === 'checkout'){
+        view.innerHTML = renderCheckout();
+      } else if(page === 'register'){
+        view.innerHTML = renderRegister();
+      } else {
+        view.innerHTML = '<div style="padding:30px;background:var(--card);border-radius:12px">صفحه یافت نشد</div>'
+      }
+      updateCartUI();
+    }
+
+    // رندر صفحه خانه (لیست کالاها)
+    function renderHome(){
+      const cards = PRODUCTS.map(p=>`
+        <div class="card">
+          <img src="${p.img}" alt="">
+          <div class="product-title">${p.title}</div>
+          <div style="color:var(--muted);font-size:13px">${p.desc}</div>
+          <div class="price-row">
+            <div class="price">${toIRR(p.price)}</div>
+            <div>
+              <button class="add-btn" onclick="addToCart(${p.id})">افزودن به سبد</button>
+              <button class="nav-btn" onclick="go('product',{id:${p.id}})">جزئیات</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 style="margin:0">پرفروش‌ها</h2>
+            <div style="color:var(--muted);font-size:14px">امتیاز: 4.7 (۵۰۰+ بازخورد)</div>
+          </div>
+
+          <div class="products">${cards}</div>
+        </div>
+      `;
+    }
+
+    function attachHomeHandlers(){
+      const s = document.getElementById('searchInput');
+      s.oninput = ()=>{
+        const q = s.value.trim().toLowerCase();
+        const filtered = PRODUCTS.filter(p=> p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+        const view = document.getElementById('view');
+        const cards = filtered.map(p=>`
+          <div class="card">
+            <img src="${p.img}" alt="">
+            <div class="product-title">${p.title}</div>
+            <div style="color:var(--muted);font-size:13px">${p.desc}</div>
+            <div class="price-row">
+              <div class="price">${toIRR(p.price)}</div>
+              <div>
+                <button class="add-btn" onclick="addToCart(${p.id})">افزودن به سبد</button>
+                <button class="nav-btn" onclick="go('product',{id:${p.id}})">جزئیات</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        view.innerHTML = `<div><h3 style="margin-top:0">نتایج جستجو</h3><div class=\"products\">${cards}</div></div>`;
+      }
+    }
+
+    // نمایش جزئیات محصول در مودال یا صفحه
+    function renderProductDetail(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return alert('محصول یافت نشد');
+      const root = document.getElementById('modalRoot');
+      root.style.display = 'flex';
+      root.innerHTML = `
+        <div class="modal" onclick="closeModal(event)">
+          <div class="modal-card" onclick="event.stopPropagation()">
+            <img src="${p.img}" alt="">
+            <div class="modal-body">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <h3 style="margin:0">${p.title}</h3>
+                  <div style="color:var(--muted);margin-top:6px">شناسه: ${p.id} • امتیاز: 4.6</div>
+                </div>
+                <div style="text-align:left;font-weight:900;font-size:20px">${toIRR(p.price)}</div>
+              </div>
+              <p style="color:var(--muted)">${p.desc} — توضیحات فنی، گارانتی، مشخصات و ...</p>
+
+              <div style="display:flex;gap:10px;margin-top:8px">
+                <button class="add-btn" onclick="addToCart(${p.id})">افزودن به سبد</button>
+                <button class="nav-btn" onclick="closeModal(true)">بستن</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function closeModal(e){
+      if(e===true){ document.getElementById('modalRoot').style.display='none'; document.getElementById('modalRoot').innerHTML=''; return }
+      document.getElementById('modalRoot').style.display='none'; document.getElementById('modalRoot').innerHTML='';
+    }
+
+    // صفحه ورود ساده
+    function renderLogin(){
+      return `
+        <div class="auth-screen">
+          <h3 style="margin-top:0">ورود به حساب</h3>
+          <div class="form-group">
+            <label>ایمیل یا شماره تلفن</label>
+            <input id="inpUser" type="text" placeholder="example@mail.com یا 0912...">
+          </div>
+          <div class="form-group">
+            <label>رمز عبور</label>
+            <input id="inpPass" type="password" placeholder="••••••">
+          </div>
+          <button class="primary" onclick="doLogin()">ورود</button>
+          <div style="margin-top:12px;text-align:center;color:var(--muted)">حساب ندارید؟ <a href="#register">ثبت‌نام</a></div>
+        </div>
+      `;
+    }
+
+    function doLogin(){
+      const u = document.getElementById('inpUser').value.trim();
+      const p = document.getElementById('inpPass').value.trim();
+      if(!u || !p){ alert('لطفاً همه فیلدها را پر کنید'); return }
+      // در یک پروژه واقعی: فراخوانی به سرور، اعتبارسنجی و دریافت توکن.
+      setUser({name:u});
+      toast('ورود موفق');
+      go('home');
+    }
+
+    // صفحه ثبت‌نام ساده
+    function renderRegister(){
+      return `
+        <div class="auth-screen">
+          <h3 style="margin-top:0">ثبت‌نام</h3>
+          <div class="form-group">
+            <label>نام و نام خانوادگی</label>
+            <input id="regName" type="text">
+          </div>
+          <div class="form-group">
+            <label>ایمیل</label>
+            <input id="regEmail" type="email">
+          </div>
+          <div class="form-group">
+            <label>رمز عبور</label>
+            <input id="regPass" type="password">
+          </div>
+          <button class="primary" onclick="doRegister()">ایجاد حساب</button>
+        </div>
+      `;
+    }
+    function doRegister(){
+      const n = document.getElementById('regName').value.trim();
+      const e = document.getElementById('regEmail').value.trim();
+      const p = document.getElementById('regPass').value.trim();
+      if(!n||!e||!p){ alert('فیلدها کامل نیستند'); return }
+      // ثبت‌نام فرضی
+      setUser({name:n,email:e});
+      toast('ثبت‌نام انجام شد');
+      go('home');
+    }
+
+    // پروفایل
+    function renderProfile(){
+      const u = getUser();
+      if(!u) return `<div class=\"auth-screen\"><h3>برای مشاهده پروفایل، وارد شوید</h3><button class=\"primary\" onclick=\"go('login')\">ورود</button></div>`;
+      return `
+        <div style=\"background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)\">\n          <h3 style=\"margin-top:0\">پروفایل</h3>\n          <div style=\"color:var(--muted)\">نام: ${u.name || '-'}<br>ایمیل: ${u.email || '-'}<br></div>\n          <div style=\"margin-top:12px\">\n            <button class=\"primary\" onclick=\"logout()\">خروج</button>\n          </div>\n        </div>
+      `;
+    }
+
+    // صفحه پرداخت (صفحه ساده نشان‌دهنده فرم)
+    function renderCheckout(){
+      const cart = loadCart();
+      if(!cart.length) return `<div style=\"background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)\">\n          <h3 style=\"margin-top:0\">سبد خرید خالی است</h3>\n          <button class=\"primary\" onclick=\"go('home')\">بازگشت به خرید</button>\n        </div>`;
+
+      return `
+        <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+          <h3 style="margin-top:0">فرم پرداخت</h3>
+          <div style="display:grid;grid-template-columns:1fr 320px;gap:16px">
+            <div>
+              <div class="form-group"><label>آدرس گیرنده</label><input id="addr" type="text" placeholder="خیابان، پلاک، واحد"></div>
+              <div class="form-group"><label>کد پستی</label><input id="postal" type="text"></div>
+              <div class="form-group"><label>روش پرداخت</label>
+                <select id="payMethod"><option>پرداخت آنلاین</option><option>پرداخت در محل</option></select>
+              </div>
+              <button class="primary" onclick="placeOrder()">ثبت سفارش</button>
+            </div>
+            <div>
+              <h4>خلاصه سفارش</h4>
+              <div style="background:#fbfcff;padding:12px;border-radius:10px">
+                <div style="color:var(--muted);font-size:13px">تعداد اقلام: ${cart.reduce((s,i)=>s+i.qty,0)}</div>
+                <div style="font-weight:900;margin-top:8px">مجموع: ${toIRR(cartTotal())}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function placeOrder(){
+      const addr = document.getElementById('addr').value.trim();
+      if(!addr){ alert('آدرس را وارد کنید'); return }
+      // در دنیای واقعی: ارسال سفارش به سرور
+      localStorage.removeItem('cart'); updateCartUI(); toast('سفارش شما ثبت شد — مرسی!'); go('home');
+    }
+
+    // UI auth updates
+    function updateAuthUI(){
+      const user = getUser();
+      const loginBtn = document.getElementById('loginBtn');
+      if(!loginBtn) return;
+      if(user){ loginBtn.style.display='none'; }
+      else loginBtn.style.display='inline-block';
+    }
+
+    // سبد شناور
+    function toggleCart(){
+      const panel = document.getElementById('cartPanel');
+      panel.style.transform = panel.style.transform === 'translateX(0px)'? 'translateX(0px)' : 'translateX(0px)';
+      // فقط نمایش؛ سایدبار همیشه قابل دید است
+      render();
+    }
+
+    // شروع
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</body>
+</html>
